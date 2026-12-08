@@ -1,224 +1,451 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101010">
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
 
-    <title>ASKOV1® | Independent Developer</title>
-    <meta name="description" content="Askov1. Independent developer building software, games and technology.">
+:root {
+    --black: #101010;
+    --white: #f3f0e9;
+    --red: #ed2929;
+    --gray: #858585;
+}
 
-    <link rel="stylesheet" href="style.css">
-</head>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<body>
+html {
+    scroll-behavior: smooth;
+}
 
-<header class="header">
-    <a href="#" class="logo">ASKOV1<span>®</span></a>
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+}
 
-    <nav>
-        <a href="#projects">PROJECTS</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact">CONTACT</a>
-    </nav>
+::selection {
+    background: var(--red);
+    color: white;
+}
 
-    <span class="status">● ONLINE</span>
-</header>
+/* HEADER */
 
-<main>
+.header {
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #333;
+    gap: 20px;
+}
 
-    <section class="hero">
-        <div class="hero-tag">INDEPENDENT DEVELOPER / EST. 2026</div>
+.logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    text-decoration: none;
+}
 
-        <h1>
-            NOT JUST<br>
-            <span>CODE.</span><br>
-            WE BUILD<br>
-            WORLDS.
-        </h1>
+.logo span {
+    color: var(--red);
+    font-size: 1rem;
+    vertical-align: top;
+}
 
-        <p>Software · Games · Technology · Experiments</p>
+nav {
+    display: flex;
+    gap: 28px;
+}
 
-        <a href="#projects" class="hero-button">
-            EXPLORE MY WORLD ↓
-        </a>
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: .7rem;
+    transition: .2s;
+}
 
-        <div class="graffiti">NO RULES</div>
-        <div class="hero-number">001 / 026</div>
-    </section>
+nav a:hover {
+    color: var(--red);
+}
 
-    <div class="ticker">
-        <div>
-            ASKOV1® ✳ INDEPENDENT DEVELOPER ✳
-            BUILDING THE FUTURE ✳ ASKOV1® ✳
-            INDEPENDENT DEVELOPER ✳
-        </div>
-    </div>
+.status {
+    color: #62d47b;
+    font-size: .7rem;
+}
 
-    <section id="projects" class="projects">
+/* HERO */
 
-        <div class="section-label">01 / THE WORK</div>
+.hero {
+    min-height: 680px;
+    padding: 100px 8%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 45%, #393939 0%, transparent 35%),
+        linear-gradient(120deg, #171717, #090909);
+}
 
-        <h2>PROJECT<br><span>WALL.</span></h2>
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
 
-        <p class="project-intro">
-            IDEAS, EXPERIMENTS AND THINGS BUILT FROM ZERO.
-        </p>
+.hero-tag,
+.hero h1,
+.hero p,
+.hero-button,
+.graffiti,
+.hero-number {
+    position: relative;
+    z-index: 1;
+}
 
-        <div class="project-grid">
+.hero-tag {
+    color: var(--red);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
 
-            <article class="project-card red-card">
-                <span class="project-number">01 / AI</span>
-                <h3>CLAUGOD</h3>
-                <p>Local AI assistant with Qwen, persistent memory and web research.</p>
-                <span class="project-status active">IN DEVELOPMENT</span>
-            </article>
+.hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(5rem, 13vw, 11rem);
+    line-height: .82;
+    letter-spacing: -3px;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">02 / GAME</span>
-                <h3>AFTERFALL</h3>
-                <p>Independent post-apocalyptic survival game project.</p>
-                <span class="project-status unknown">STATUS TO CONFIRM</span>
-            </article>
+.hero h1 span {
+    color: var(--red);
+}
 
-            <article class="project-card red-card">
-                <span class="project-number">03 / GAME</span>
-                <h3>FURIA PREHISTÓRICA</h3>
-                <p>Video game project centered around prehistoric creatures.</p>
-                <span class="project-status unknown">STATUS TO CONFIRM</span>
-            </article>
+.hero p {
+    color: #aaa;
+    margin: 35px 0;
+    font-size: .8rem;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">04 / GAME</span>
-                <h3>ZUKI</h3>
-                <p>Space racing with floating tracks and generated circuits.</p>
-                <span class="project-status planned">PLANNED</span>
-            </article>
+.hero-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 17px 25px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: .75rem;
+    transition: .25s;
+}
 
-            <article class="project-card white-card">
-                <span class="project-number">05 / GAME</span>
-                <h3>ZUKI FRENÉTICO</h3>
-                <p>Former zombie combat game concept.</p>
-                <span class="project-status discontinued">DISCONTINUED</span>
-            </article>
+.hero-button:hover {
+    background: white;
+    color: black;
+    transform: rotate(-2deg);
+}
 
-            <article class="project-card red-card">
-                <span class="project-number">06 / ENGINE</span>
-                <h3>EXIDIUM ENGINE</h3>
-                <p>Independent game engine focused on low-end devices.</p>
-                <span class="project-status planned">PLANNED</span>
-            </article>
+.graffiti {
+    position: absolute;
+    right: 8%;
+    bottom: 23%;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--red);
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    transform: rotate(-12deg);
+    opacity: .85;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">07 / LANGUAGE</span>
-                <h3>CODV1</h3>
-                <p>Experimental programming language with Spanish syntax.</p>
-                <span class="project-status concept">CONCEPT</span>
-            </article>
+.hero-number {
+    position: absolute;
+    bottom: 35px;
+    right: 8%;
+    color: var(--gray);
+    font-size: .7rem;
+}
 
-            <article class="project-card white-card">
-                <span class="project-number">08 / SOFTWARE</span>
-                <h3>DIBUJOS FÁCILES</h3>
-                <p>Drawing application with references and animation tools.</p>
-                <span class="project-status prototype">EXISTING PROJECT</span>
-            </article>
+/* TICKER */
 
-            <article class="project-card red-card">
-                <span class="project-number">09 / SOFTWARE</span>
-                <h3>VIDEOS FÁCILES</h3>
-                <p>Video editing application concept.</p>
-                <span class="project-status paused">ON HOLD</span>
-            </article>
+.ticker {
+    background: var(--red);
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">10 / SOFTWARE</span>
-                <h3>IMÁGENES FÁCILES</h3>
-                <p>Image application concept.</p>
-                <span class="project-status paused">ON HOLD</span>
-            </article>
+/* SECTIONS */
 
-            <article class="project-card white-card">
-                <span class="project-number">11 / GAME TOOLS</span>
-                <h3>GFE</h3>
-                <p>Godot Funkin' Engine, tools for Friday Night Funkin' modding.</p>
-                <span class="project-status concept">CONCEPT</span>
-            </article>
+.projects,
+.about,
+.contact {
+    padding: 110px 8%;
+}
 
-            <article class="project-card red-card">
-                <span class="project-number">12 / MOD</span>
-                <h3>VS KANCEL</h3>
-                <p>Friday Night Funkin' modification.</p>
-                <span class="project-status unknown">STATUS TO CONFIRM</span>
-            </article>
+.section-label {
+    color: var(--red);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">13 / AI</span>
-                <h3>ANI-SYSTEM</h3>
-                <p>Concept for an adaptive local AI companion.</p>
-                <span class="project-status planned">PLANNED</span>
-            </article>
+.projects h2,
+.about h2,
+.contact h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4rem, 9vw, 7rem);
+    line-height: .9;
+    margin-bottom: 35px;
+}
 
-            <article class="project-card white-card">
-                <span class="project-number">14 / BUSINESS</span>
-                <h3>EXIDIUM ENTERPRISE SERVICES</h3>
-                <p>Technology services and digital solutions initiative.</p>
-                <span class="project-status planned">PLANNED</span>
-            </article>
+.projects h2 span,
+.about h2 span,
+.contact h2 span {
+    color: var(--red);
+}
 
-            <article class="project-card red-card">
-                <span class="project-number">15 / BUSINESS</span>
-                <h3>EXIDIUM USEFUL</h3>
-                <p>Initiative for useful technology products and tools.</p>
-                <span class="project-status planned">PLANNED</span>
-            </article>
+.project-intro {
+    color: var(--gray);
+    font-size: .75rem;
+    margin-bottom: 40px;
+}
 
-            <article class="project-card gray-card">
-                <span class="project-number">16 / HARDWARE</span>
-                <h3>TEMU GAMING EDITION</h3>
-                <p>Hardware experiment based on a Lenovo Tab M10 HD.</p>
-                <span class="project-status unknown">STATUS TO CONFIRM</span>
-            </article>
+/* PROJECT WALL */
 
-        </div>
-    </section>
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 
-    <section id="about" class="about">
+.project-card {
+    min-height: 320px;
+    min-width: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+    transition: .25s;
+    position: relative;
+    overflow: hidden;
+}
 
-        <div class="section-label">02 / THE PERSON</div>
+.project-card::after {
+    content: "ASKOV1";
+    position: absolute;
+    right: -10px;
+    top: 38%;
+    font-family: 'Anton', sans-serif;
+    font-size: 4rem;
+    opacity: .07;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
 
-        <h2>WHO IS<br><span>ASKOV1?</span></h2>
+.project-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
 
-        <p>
-            Independent developer from El Salvador.
-            Exploring programming, game development
-            and technology by building original projects.
-        </p>
+.red-card {
+    background: var(--red);
+    color: white;
+}
 
-        <div class="about-stamp">
-            CREATE<br>WITHOUT<br>LIMITS.
-        </div>
+.gray-card {
+    background: #333;
+    color: white;
+}
 
-    </section>
+.white-card {
+    background: var(--white);
+    color: var(--black);
+}
 
-    <section id="contact" class="contact">
+.project-number,
+.project-status {
+    font-size: .65rem;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
 
-        <div class="section-label">03 / GET IN TOUCH</div>
+.project-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    margin-top: 25px;
+    position: relative;
+    z-index: 1;
+}
 
-        <h2>LET'S<br><span>CONNECT.</span></h2>
+.project-card p {
+    font-size: .8rem;
+    line-height: 1.8;
+    margin: 15px 0;
+    position: relative;
+    z-index: 1;
+}
 
-        <a href="https://github.com/Askov1" target="_blank" rel="noopener noreferrer">
-            GITHUB ↗
-        </a>
+.project-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 10px;
+    border: 1px solid currentColor;
+    font-weight: bold;
+}
 
-    </section>
+.project-status.active {
+    background: #174d2b;
+    color: #a6ffb8;
+}
 
-</main>
+.project-status.paused {
+    background: #59420d;
+    color: #ffe08a;
+}
 
-<footer>
-    <span>ASKOV1® © 2026</span>
-    <span>BUILT FROM THE UNDERGROUND.</span>
-</footer>
+.project-status.planned {
+    background: #173b60;
+    color: #a9d5ff;
+}
 
-</body>
-</html>
+.project-status.concept {
+    background: #45305c;
+    color: #e0c1ff;
+}
+
+.project-status.discontinued {
+    background: #542020;
+    color: #ffaaaa;
+}
+
+.project-status.unknown {
+    background: #333;
+    color: #ddd;
+}
+
+.project-status.prototype {
+    background: #174d4d;
+    color: #a4ffff;
+}
+
+/* ABOUT */
+
+.about {
+    position: relative;
+    background: #191919;
+    overflow: hidden;
+}
+
+.about p {
+    max-width: 600px;
+    color: #aaa;
+    line-height: 2;
+    font-size: .9rem;
+}
+
+.about-stamp {
+    position: absolute;
+    right: 10%;
+    bottom: 15%;
+    border: 4px solid var(--red);
+    color: var(--red);
+    padding: 20px;
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    transform: rotate(12deg);
+}
+
+/* CONTACT */
+
+.contact a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 2px solid var(--red);
+    padding: 17px 35px;
+    transition: .2s;
+}
+
+.contact a:hover {
+    background: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 8%;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--gray);
+    font-size: .65rem;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(4.5rem, 16vw, 7rem);
+    }
+
+    .graffiti {
+        right: 5%;
+        bottom: 12%;
+        font-size: 3.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects,
+    .about,
+    .contact {
+        padding: 80px 7%;
+    }
+
+    .about-stamp {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        display: inline-block;
+        margin-top: 45px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+                        }
+    
