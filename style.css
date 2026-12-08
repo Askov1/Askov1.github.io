@@ -1,10 +1,11 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
 
 :root {
     --black: #101010;
-    --white: #f1eee8;
-    --red: #e52b2b;
-    --gray: #88847f;
+    --white: #f3f0e9;
+    --red: #ed2929;
+    --gray: #858585;
 }
 
 * {
@@ -24,101 +25,356 @@ body {
     overflow-x: hidden;
 }
 
-header {
-    padding: 30px 7%;
+::selection {
+    background: var(--red);
+    color: white;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     border-bottom: 1px solid #333;
+    gap: 20px;
 }
 
-header h1 {
+.logo {
     font-family: 'Anton', sans-serif;
-    font-size: clamp(3rem, 9vw, 6rem);
-    letter-spacing: -3px;
+    font-size: 2.5rem;
+    color: var(--white);
+    text-decoration: none;
 }
 
-header h1 span {
+.logo span {
     color: var(--red);
-    font-size: 1.5rem;
+    font-size: 1rem;
     vertical-align: top;
 }
 
-header p {
-    color: var(--red);
-    font-size: 0.75rem;
-    letter-spacing: 4px;
+nav {
+    display: flex;
+    gap: 28px;
 }
 
-main {
-    min-height: 75vh;
-    padding: 100px 7%;
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: .7rem;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.status {
+    color: #62d47b;
+    font-size: .7rem;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    padding: 100px 8%;
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 80% 30%, #333 0%, transparent 35%),
-        linear-gradient(135deg, #171717, #090909);
+        radial-gradient(ellipse at 85% 45%, #393939 0%, transparent 35%),
+        linear-gradient(120deg, #171717, #090909);
 }
 
-main h2 {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(3.5rem, 11vw, 9rem);
-    line-height: 0.95;
-    max-width: 1000px;
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
 }
 
-main h2::first-line {
+.hero-tag,
+.hero h1,
+.hero p,
+.hero-button,
+.graffiti,
+.hero-number {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
     color: var(--red);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
 }
 
-main p {
-    color: var(--gray);
-    margin: 25px 0;
+.hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(5rem, 13vw, 11rem);
+    line-height: .82;
+    letter-spacing: -3px;
 }
 
-main a {
-    color: var(--white);
-    text-decoration: none;
-    border: 2px solid var(--red);
-    padding: 15px 22px;
-    transition: 0.2s;
+.hero h1 span {
+    color: var(--red);
+    -webkit-text-stroke: 1px var(--red);
 }
 
-main a:hover {
+.hero p {
+    color: #aaa;
+    margin: 35px 0;
+    font-size: .8rem;
+}
+
+.hero-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 17px 25px;
     background: var(--red);
-    transform: translateY(-4px);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: .75rem;
+    transition: .25s;
 }
 
-#projects {
-    padding: 90px 7%;
-    min-height: 35vh;
+.hero-button:hover {
+    background: white;
+    color: black;
+    transform: rotate(-2deg);
 }
 
-#projects h2 {
+.graffiti {
+    position: absolute;
+    right: 8%;
+    bottom: 23%;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--red);
     font-family: 'Anton', sans-serif;
-    font-size: 3rem;
+    font-size: clamp(3rem, 8vw, 7rem);
+    transform: rotate(-12deg);
+    opacity: .85;
+}
+
+.hero-number {
+    position: absolute;
+    bottom: 35px;
+    right: 8%;
+    color: var(--gray);
+    font-size: .7rem;
+}
+
+/* TICKER */
+
+.ticker {
+    background: var(--red);
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+/* GENERAL SECTIONS */
+
+.projects,
+.about,
+.contact {
+    padding: 110px 8%;
+}
+
+.section-label {
     color: var(--red);
+    font-size: .75rem;
+    letter-spacing: 3px;
     margin-bottom: 25px;
 }
 
+.projects h2,
+.about h2,
+.contact h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4rem, 9vw, 7rem);
+    line-height: .9;
+    margin-bottom: 55px;
+}
+
+.projects h2 span,
+.about h2 span,
+.contact h2 span {
+    color: var(--red);
+}
+
+/* PROJECT CARDS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    min-height: 320px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .25s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+}
+
+.red-card {
+    background: var(--red);
+    color: white;
+}
+
+.gray-card {
+    background: #333;
+    color: white;
+}
+
+.white-card {
+    background: var(--white);
+    color: var(--black);
+}
+
+.project-number,
+.project-status {
+    font-size: .65rem;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 3rem;
+    margin-top: 25px;
+}
+
+.project-card p {
+    font-size: .8rem;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+/* ABOUT */
+
+.about {
+    position: relative;
+    background: #191919;
+    overflow: hidden;
+}
+
+.about p {
+    max-width: 600px;
+    color: #aaa;
+    line-height: 2;
+    font-size: .9rem;
+}
+
+.about-stamp {
+    position: absolute;
+    right: 10%;
+    bottom: 15%;
+    border: 4px solid var(--red);
+    color: var(--red);
+    padding: 20px;
+    font-family: 'Anton', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    transform: rotate(12deg);
+}
+
+/* CONTACT */
+
+.contact a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    border: 2px solid var(--red);
+    padding: 17px 35px;
+    transition: .2s;
+}
+
+.contact a:hover {
+    background: var(--red);
+}
+
+/* FOOTER */
+
 footer {
-    padding: 30px 7%;
+    padding: 30px 8%;
     border-top: 1px solid #333;
-    color: var(--gray);
-    font-size: 0.7rem;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
+    color: var(--gray);
+    font-size: .65rem;
 }
 
-@media (max-width: 600px) {
-    main {
-        min-height: 65vh;
-        padding-top: 70px;
-        padding-bottom: 70px;
+/* MOBILE */
+
+@media (max-width: 750px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        font-size: clamp(4.5rem, 16vw, 7rem);
+    }
+
+    .graffiti {
+        right: 5%;
+        bottom: 12%;
+        font-size: 3.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects,
+    .about,
+    .contact {
+        padding: 80px 7%;
+    }
+
+    .about-stamp {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        display: inline-block;
+        margin-top: 45px;
     }
 
     footer {
         flex-direction: column;
     }
-}
+    }
+    
