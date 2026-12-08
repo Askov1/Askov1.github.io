@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+    --black: #101010;
+    --white: #f1eee8;
+    --red: #e52b2b;
+    --gray: #88847f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 30px 7%;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 9vw, 6rem);
+    letter-spacing: -3px;
+}
+
+header h1 span {
+    color: var(--red);
+    font-size: 1.5rem;
+    vertical-align: top;
+}
+
+header p {
+    color: var(--red);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+}
+
+main {
+    min-height: 75vh;
+    padding: 100px 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background:
+        radial-gradient(circle at 80% 30%, #333 0%, transparent 35%),
+        linear-gradient(135deg, #171717, #090909);
+}
+
+main h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 0.95;
+    max-width: 1000px;
+}
+
+main h2::first-line {
+    color: var(--red);
+}
+
+main p {
+    color: var(--gray);
+    margin: 25px 0;
+}
+
+main a {
+    color: var(--white);
+    text-decoration: none;
+    border: 2px solid var(--red);
+    padding: 15px 22px;
+    transition: 0.2s;
+}
+
+main a:hover {
+    background: var(--red);
+    transform: translateY(-4px);
+}
+
+#projects {
+    padding: 90px 7%;
+    min-height: 35vh;
+}
+
+#projects h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 3rem;
+    color: var(--red);
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 30px 7%;
+    border-top: 1px solid #333;
+    color: var(--gray);
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    main {
+        min-height: 65vh;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
