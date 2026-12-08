@@ -502,3 +502,29 @@ footer {
         flex-direction: column;
     }
 }
+/* LANGUAGE SWITCH */
+
+#language-toggle {
+    padding: 10px 15px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--red);
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#language-toggle:hover {
+    background: var(--red);
+    color: white;
+    transform: rotate(-2deg);
+}
+
+@media (max-width: 750px) {
+    #language-toggle {
+        margin-left: auto;
+    }
+}
+
