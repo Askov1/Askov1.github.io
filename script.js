@@ -1,41 +1,16 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const grid = document.querySelector(".project-grid");
     if (!grid) return;
 
     const projects = [...grid.querySelectorAll(".project-card")];
 
-    const filters = document.createElement("div");
-    filters.className = "project-filters";
-
-    filters.innerHTML = `
-        <div class="filter-search">
-            <input
-                type="search"
-                id="project-search"
-                placeholder="SEARCH PROJECTS..."
-                aria-label="Buscar proyectos"
-            >
-        </div>
-
-        <div class="filter-selects">
-            <select id="category-filter" aria-label="Filtrar por categoría">
-                <option value="all">ALL CATEGORIES</option>
-            </select>
-
-            <select id="status-filter" aria-label="Filtrar por estado">
-                <option value="all">ALL STATUSES</option>
-            </select>
-        </div>
-
-        <p class="filter-count" aria-live="polite"></p>
-    `;
-
-    grid.parentNode.insertBefore(filters, grid);
-
-    const categorySelect = filters.querySelector("#category-filter");
-    const statusSelect = filters.querySelector("#status-filter");
-    const searchInput = filters.querySelector("#project-search");
-    const count = filters.querySelector(".filter-count");
+    const filters = {
+        category: document.querySelector("#category-filter"),
+        status: document.querySelector("#status-filter"),
+        search: document.querySelector("#project-search"),
+        count: document.querySelector(".filter-count")
+    };
 
     const categories = new Set();
     const statuses = new Set();
@@ -45,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
             project.querySelector(".project-number")?.textContent || "";
 
         const category = categoryText.split("/").pop().trim();
-
         const statusElement = project.querySelector(".project-status");
         const status = statusElement?.textContent.trim() || "UNKNOWN";
 
@@ -60,20 +34,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const option = document.createElement("option");
         option.value = category;
         option.textContent = category;
-        categorySelect.appendChild(option);
+        filters.category.appendChild(option);
     });
 
     [...statuses].sort().forEach(status => {
         const option = document.createElement("option");
         option.value = status;
         option.textContent = status;
-        statusSelect.appendChild(option);
+        filters.status.appendChild(option);
     });
 
     function filterProjects() {
-        const category = categorySelect.value;
-        const status = statusSelect.value;
-        const search = searchInput.value.toLowerCase().trim();
+        const category = filters.category.value;
+        const status = filters.status.value;
+        const search = filters.search.value.toLowerCase().trim();
 
         let visible = 0;
 
@@ -97,14 +71,18 @@ document.addEventListener("DOMContentLoaded", () => {
             if (show) visible++;
         });
 
-        count.textContent =
-            `${visible} / ${projects.length} PROJECTS DISPLAYED`;
+        const language = document.documentElement.lang;
+
+        filters.count.textContent = language === "es"
+            ? `${visible} / ${projects.length} PROYECTOS MOSTRADOS`
+            : `${visible} / ${projects.length} PROJECTS DISPLAYED`;
     }
 
-    categorySelect.addEventListener("change", filterProjects);
-    statusSelect.addEventListener("change", filterProjects);
-    searchInput.addEventListener("input", filterProjects);
+    filters.category.addEventListener("change", filterProjects);
+    filters.status.addEventListener("change", filterProjects);
+    filters.search.addEventListener("input", filterProjects);
+
+    document.addEventListener("languageChanged", filterProjects);
 
     filterProjects();
 });
-  
