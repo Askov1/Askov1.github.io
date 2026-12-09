@@ -5,10 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101010">
-
-    <title>ASKOV1® | Independent Developer</title>
     <meta name="description" content="Askov1. Independent developer building software, games and technology.">
-
+    <title>ASKOV1® | Independent Developer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -52,7 +50,6 @@
         <div>
             ASKOV1® ✳ INDEPENDENT DEVELOPER ✳
             BUILDING THE FUTURE ✳ ASKOV1® ✳
-            INDEPENDENT DEVELOPER ✳
         </div>
     </div>
 
@@ -65,6 +62,26 @@
         <p class="project-intro">
             IDEAS, EXPERIMENTS AND THINGS BUILT FROM ZERO.
         </p>
+
+        <div class="project-filters">
+            <div class="filter-search">
+                <input type="search" id="project-search"
+                    placeholder="SEARCH PROJECTS..."
+                    aria-label="Search projects">
+            </div>
+
+            <div class="filter-selects">
+                <select id="category-filter" aria-label="Category">
+                    <option value="all">ALL CATEGORIES</option>
+                </select>
+
+                <select id="status-filter" aria-label="Status">
+                    <option value="all">ALL STATUSES</option>
+                </select>
+            </div>
+
+            <p class="filter-count" aria-live="polite"></p>
+        </div>
 
         <div class="project-grid">
 
@@ -207,9 +224,17 @@
 
         <h2>LET'S<br><span>CONNECT.</span></h2>
 
-        <a href="https://github.com/Askov1" target="_blank" rel="noopener noreferrer">
-            GITHUB ↗
-        </a>
+        <div class="contact-links">
+            <a href="https://github.com/Askov1"
+               target="_blank"
+               rel="noopener noreferrer">
+                GITHUB ↗
+            </a>
+
+            <a href="mailto:askov1.dev@gmail.com">
+                EMAIL ↗
+            </a>
+        </div>
 
     </section>
 
@@ -219,8 +244,9 @@
     <span>ASKOV1® © 2026</span>
     <span>BUILT FROM THE UNDERGROUND.</span>
 </footer>
+
 <script src="script.js"></script>
 <script src="language.js"></script>
+
 </body>
-    </html>
-                    
+</html>
